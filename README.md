@@ -1,62 +1,119 @@
 <!-- README.md for tomassirio -->
 
-<h1 align="center">Hi there, I'm Tomas Sirio! 👋</h1>
+<h1 align="center">Tomas Sirio</h1>
 
 <p align="center">
-  🧑‍💻 <b>Backend Developer</b> <br/>
-  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=java&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Go-00ADD8?style=for-the-badge&logo=go&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Dark--Mode-Enabled-181717?style=for-the-badge&logo=github&logoColor=white"/>
+Backend Developer • Java • Self-Hosting Enthusiast
 </p>
 
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=tomassirio&label=Profile%20views&color=0e75b6&style=flat" alt="profile views"/>
-  <a href="mailto:tomassirio@gmail.com"><img src="https://img.shields.io/badge/Email-tomassirio@gmail.com-D14836?style=flat-square&logo=gmail&logoColor=white"/></a>
-  <a href="https://www.linkedin.com/in/tomassirio/"><img src="https://img.shields.io/badge/LinkedIn-Connect-blue?style=flat-square&logo=linkedin"/></a>
-  <img src="https://img.shields.io/badge/Location-Netherlands-orange?style=flat-square"/>
+🇦🇷 Argentina → 🇳🇱 Netherlands
+</p>
+
+<p align="center">
+<a href="https://wanderer.tomassir.io"><b>🌍 Wanderer</b></a> •
+<a href="mailto:tomassirio@gmail.com">📧 Email</a> •
+<a href="https://www.linkedin.com/in/tomassirio/">💼 LinkedIn</a>
 </p>
 
 ---
 
-## 🦾 About Me
+## 🧰 Tech Stack
 
-- 🛠️ Backend Developer for 8+ years.
-- ☕ Java veteran, now falling for Kotlin and flirting with Golang.
-- 🇦🇷 Argentinian living in The Netherlands 🇳🇱.
-- 🤖 My code compiles on the first try (… seldom, but optimism counts).
+<p align="center">
+
+<img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=java&logoColor=white"/>
+
+<img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white"/>
+
+<img src="https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white"/>
+
+<img src="https://img.shields.io/badge/Helm-0F1689?style=for-the-badge&logo=helm&logoColor=white"/>
+
+</p>
 
 ---
 
-## 🚀 Featured Projects
+## 👨‍💻 About Me
 
-| Project | Description |
-|---------|-------------|
-| [turing-pi-server](https://github.com/tomassirio/turing-pi-server) | Kubernetes/IoT cluster management—because who doesn’t want their own mini data center? |
-| [Chip8-Kt](https://github.com/tomassirio/Chip8-Kt) | A CHIP-8 emulator written in Kotlin. Retro gaming, modern code! |
-| [easyinstaller](https://github.com/tomassirio/easyinstaller) | Install stuff the easy way. Like a magician, but for dependencies. |
-| [ListBot](https://github.com/tomassirio/ListBot) | Telegram bot to keep your lists organized (so your life doesn’t look like my desk). |
-| [BitcoinTelegramBot](https://github.com/tomassirio/BitcoinTelegramBot) | Telegram bot for Bitcoin updates—because who needs sleep when you’re tracking crypto? |
+Backend developer with **9+ years of experience** building APIs, backend platforms, and distributed systems.
+
+Recently I've been focusing a lot on **self-hosting and personal infrastructure** — running my own services, experimenting with Kubernetes clusters, and building tools to support them.
+
+I enjoy designing systems that are:
+
+- simple
+- observable
+- fully under my control
+
+---
+
+## 🌍 Wanderer
+
+**Wanderer** is a platform I built to track **outdoor adventures and pilgrimages**.
+
+It is also part of my **self-hosted ecosystem**, where I operate and maintain the infrastructure myself.
+
+**Live service**
+
+➡️ https://wanderer.tomassir.io
+
+**Repositories**
+
+- Backend → https://github.com/tomassirio/wanderer-backend  
+- Frontend → https://github.com/tomassirio/wanderer-frontend  
+
+---
+
+## 🖥️ Self-Hosting & Infrastructure
+
+A large part of my work revolves around **running my own infrastructure** and experimenting with small-scale distributed systems.
+
+### Turing Pi Server
+
+Tools for managing a personal **Kubernetes / IoT cluster**.
+
+https://github.com/tomassirio/turing-pi-server
+
+---
+
+## 🧪 Other Projects
+
+### Chip8-Kt
+
+A **CHIP-8 emulator** written in Kotlin.
+
+https://github.com/tomassirio/Chip8-Kt
+
+---
+
+### EasyInstaller
+
+A small utility to simplify installing tools and dependencies.
+
+https://github.com/tomassirio/easyinstaller
 
 ---
 
 ## 📊 GitHub Stats
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=tomassirio&show_icons=true&theme=github_dark&hide_title=true" alt="Tomas's GitHub stats"/>
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=tomassirio&layout=compact&theme=github_dark" alt="Top Languages"/>
+<img src="https://github-readme-stats.vercel.app/api?username=tomassirio&show_icons=true&theme=github_dark&hide_border=true"/>
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=tomassirio&layout=compact&theme=github_dark&hide_border=true"/>
 </p>
 
 ---
 
-## 🤝 Let’s Connect
+<p align="center">
 
-- Email: [tomassirio@gmail.com](mailto:tomassirio@gmail.com)
-- LinkedIn: [tomassirio](https://www.linkedin.com/in/tomassirio/)
+<img src="https://komarev.com/ghpvc/?username=tomassirio&label=Profile%20views&color=0e75b6&style=flat"/>
+
+<img src="https://img.shields.io/badge/Location-Netherlands-orange?style=flat-square"/>
+
+</p>
 
 ---
 
 <p align="center">
-  <i>“Code like nobody's watching. Debug like the whole world is judging.”</i> <br/>
-  <sub>(Spoiler: they are. But that's what makes it fun!)</sub>
+<i>Build it. Host it yourself. Understand it completely.</i>
 </p>
