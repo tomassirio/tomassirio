@@ -1,4 +1,4 @@
-"""Draws trainer-card.svg. Edit the text below, then (needs Pillow):
+"""Draws trainer-card.svg and the btn-*.svg buttons. Edit the text below, then (needs Pillow):
 
 curl -LO https://raw.githubusercontent.com/google/fonts/main/ofl/pressstart2p/PressStart2P-Regular.ttf
 curl -LO https://raw.githubusercontent.com/tomassirio/PPPPv2/HEAD/docs/screenshots/game/intro.png
@@ -15,6 +15,15 @@ GAMES = [("PPPP", "One shared save", [("RED", "#d62828")]),
          ("PPPPv3", "Magma vs Aqua", [("RUBY", "#c2213a"), ("SAPPHIRE", "#2b59c3"), ("EMERALD", "#1a8a4a")])]
 OTHERS = [("WANDERER", "Tracks walks"), ("TURING PI", "Home cluster"), ("CHIP8-KT", "Tiny emulator")]
 
+# file, name, second line, width, icon
+BUTTONS = [("pppp-v2", "PPPPv2", "Play", 80, None), ("pppp-v3", "PPPPv3", "Soon", 80, None),
+           ("wanderer", "WANDERER", "Open", 80, None),
+           ("linkedin", "LINKEDIN", None, 120, "linkedin"), ("email", "EMAIL", None, 120, "email")]
+ICONS = {"linkedin": ("#0a66c2", ["XXXXXXXXXXX", "XX..XXXXXXX", "XX..XXXXXXX", "XXXXXXXXXXX", "XX..X.X..XX", "XX..X..X..X",
+                                  "XX..X..X..X", "XX..X..X..X", "XX..X..X..X", "XXXXXXXXXXX", "XXXXXXXXXXX"]),
+         "email": ("#b07d10", ["XXXXXXXXXXXXX", "X.XXXXXXXXX.X", "XX.XXXXXXX.XX", "XXX.XXXXX.XXX", "XXXX.XXX.XXXX",
+                               "XXX.X...X.XXX", "XX.XXXXXXX.XX", "X.XXXXXXXXX.X", "XXXXXXXXXXXXX"])}
+
 FONT = ImageFont.truetype(sys.argv[1], 8)
 shot = Image.open(sys.argv[2]).convert("RGB").resize((160, 144), 0)   # back to native Game Boy pixels
 WHITE = shot.getpixel((2, 2)); CLEAR = (255, 0, 255)
@@ -25,14 +34,14 @@ im = Image.new("RGB", (W, H), WHITE)
 
 def text(x, y, s, c="#000000"):
     m = Image.new("1", (8*len(s), 10)); ImageDraw.Draw(m).text((0, 0), s, fill=1, font=FONT)
-    assert x + m.width <= W - 12, f"text runs off the card: {s}"
+    assert x + m.width <= im.width - 7, f"text runs off the card: {s}"
     im.paste(c, (x, y), m)
 
-def box(y, h):
+def box(y, h, w=W):
     t = lambda x, yy: shot.crop((x, yy, x+8, yy+8))
-    for x in range(8, W-8, 8): im.paste(t(72, 96), (x, y)); im.paste(t(72, 136), (x, y+h-8))
-    for yy in range(y+8, y+h-8, 8): im.paste(t(0, 112), (0, yy)); im.paste(t(152, 112), (W-8, yy))
-    for x, sx in ((0, 0), (W-8, 152)): im.paste(t(sx, 96), (x, y)); im.paste(t(sx, 136), (x, y+h-8))
+    for x in range(8, w-8, 8): im.paste(t(72, 96), (x, y)); im.paste(t(72, 136), (x, y+h-8))
+    for yy in range(y+8, y+h-8, 8): im.paste(t(0, 112), (0, yy)); im.paste(t(152, 112), (w-8, yy))
+    for x, sx in ((0, 0), (w-8, 152)): im.paste(t(sx, 96), (x, y)); im.paste(t(sx, 136), (x, y+h-8))
 
 def runs(img):
     paths = {}
@@ -61,3 +70,20 @@ open("trainer-card.svg", "w").write(
  f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W*3}" height="{H*3}" shape-rendering="crispEdges" role="img"><title>Trainer card. {NAME}. {". ".join(f"{k.capitalize()}: {v}" for k, v in INFO)}{names}</title>'
  '<style>.c{animation:c 4.5s step-end infinite}@keyframes c{33.33%{transform:translateY(25px)}66.66%{transform:translateY(50px)}}@media(prefers-reduced-motion:reduce){.c{animation:none}}</style>'
  + runs(im) + '<path class="c" d="M17 101h1v7h-1zM18 102h1v5h-1zM19 103h1v3h-1zM20 104h1v1h-1z"/></svg>')
+
+for file, name, sub, w, icon in BUTTONS:
+    h = 40 if sub else 32
+    im = Image.new("RGB", (w, h), WHITE); box(0, h, w)
+    for p in [(0, 0), (w-1, 0), (0, h-1), (w-1, h-1)]:
+        if im.getpixel(p) == WHITE: ImageDraw.floodfill(im, p, CLEAR)
+    assert im.getpixel((w//2, 7)) == WHITE, "flood fill leaked into a button"
+    c, rows = ICONS.get(icon, (None, [""]))
+    gap = len(rows[0]) + 6 if icon else 0
+    x = (w - 8*len(name) - gap)//2
+    for j, r in enumerate(rows):
+        for i, p in enumerate(r):
+            if p == "X": im.putpixel((x+i, (h-len(rows))//2 + j), tuple(bytes.fromhex(c[1:])))
+    text(x + gap, 11 if sub else 12, name)
+    if sub: text((w - 8*len(sub))//2, 22, sub, SOFT)
+    open(f"btn-{file}.svg", "w").write(
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w*3}" height="{h*3}" shape-rendering="crispEdges" role="img"><title>{name.capitalize() if icon else name}</title>{runs(im)}</svg>')
