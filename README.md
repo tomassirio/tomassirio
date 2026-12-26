@@ -1,5 +1,3 @@
-<p align="center">I keep building ways for my friends to play Pokémon together in a browser.</p>
-
 <p align="center">
   <img src="trainer-card.svg" width="720" alt="Trainer card. Tomas Sirio, from Argentina, home in Gouda, backend at BUX, likes walking. Projects: PPPP, PPPPv2, PPPPv3, Wanderer, Turing Pi and Chip8-Kt.">
   <br>
